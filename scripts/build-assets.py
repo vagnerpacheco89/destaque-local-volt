@@ -248,10 +248,14 @@ def build(check=False):
         if not isinstance(sharing,dict) or set(sharing)!={'source','alt'} or not isinstance(sharing['alt'],str) or not sharing['alt'].strip():
             raise ValueError('sharing: source and descriptive alt required')
         share_path=local_file(sharing['source'])
+        if share_path.stat().st_size >= 600_000:
+            raise ValueError('sharing: image must be under 600KB for WhatsApp link previews')
         with Image.open(share_path) as capture:
             if capture.format!='PNG' or capture.width<1000 or capture.height<400:
                 raise ValueError('sharing: approved PNG capture >=1000x400 required')
             share_width,share_height=capture.size
+            if share_width > 4 * share_height:
+                raise ValueError('sharing: aspect ratio must not exceed 4:1')
             capture.verify()
         share_url,share_alt,share_type=origin+sharing['source'],sharing['alt'],'image/png'
         manifest['sharing']={'source':sharing['source'],'sourceSha256':digest(share_path.read_bytes()),'width':share_width,'height':share_height,'alt':share_alt}

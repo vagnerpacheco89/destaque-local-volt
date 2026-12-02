@@ -506,10 +506,10 @@
     }
   },
   "sharing": {
-    "source": "assets/volt-compartilhamento-hero.png",
-    "sourceSha256": "21cfd2dcd63b3a54368a9f52085cf96ecb9b320a51ef9f93d28f7fd375b39b09",
-    "width": 1900,
-    "height": 863,
+    "source": "assets/volt-compartilhamento-hero-1200-v2.png",
+    "sourceSha256": "83906e181bcd55cebfd2a5f509a3cfc19485f61cc8d4b864a4bfd1b42f303a96",
+    "width": 1200,
+    "height": 545,
     "alt": "Hero do modelo VOLT: título, botões e ilustração do eletricista no visual preto e amarelo."
   },
   "favicon": {
