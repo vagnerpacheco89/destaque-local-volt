@@ -29,3 +29,7 @@ A Copy 1 e a geração isolada de instâncias são executáveis por `scripts/bui
 A prévia personalizada de cinco dados usa `--preview-brief` no mesmo gerador; entradas e execução na seção 5.7.9 do manual. Ela mantém os demais exemplos demonstrativos do VOLT e não serve para liberar produção. O envio do modelo genérico continua usando o VOLT pronto.
 
 A configuração completa de cliente/produção usa schema 2: os quatro benefícios da Hero são escolhidos explicitamente no banco `copy/hero-benefits.json`, com confirmação factual por item. Procedimento e condições no manual único; não herdar a seleção da demonstração como fatos confirmados.
+
+## Imagem de compartilhamento
+
+O cartão do link do modelo usa `assets/volt-compartilhamento-hero.png`, captura da hero completa aprovada pelo Founder. Open Graph e Twitter apontam para a mesma imagem, com título do VOLT e descrição do modelo. Esta configuração não altera o conteúdo demonstrativo da página. Ao substituir a imagem, usar novo nome de arquivo e atualizar os metadados; conferir o cartão no WhatsApp, cuja cópia em cache pode manter a imagem anterior.
