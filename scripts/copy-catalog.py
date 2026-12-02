@@ -86,7 +86,7 @@ def inventory():
         out.append({'binding':{'file':'volt-final.js','kind':'responsive-heading','path':path},'section':path.split('/')[1],'role':'H3' if path.startswith('/google-review-title/') else 'H2','variant':path.rsplit('/',1)[1],'limits':{'manual':'chapter 4'},'text':value})
     assets=json.loads((ROOT/'assets.json').read_text())
     for path,value in leaves(assets):
-        if path.endswith('/alt') or path=='/siteUrl':out.append({'binding':{'file':'assets.json','kind':'json','path':path},'section':'assets','role':'asset-description-or-origin','variant':'regular','limits':{},'text':value})
+        if (path.endswith('/alt') and not path.startswith('/sharing/')) or path=='/siteUrl':out.append({'binding':{'file':'assets.json','kind':'json','path':path},'section':'assets','role':'asset-description-or-origin','variant':'regular','limits':{},'text':value})
     return out
 
 def render(template,values):
@@ -110,7 +110,8 @@ def check(catalog,data):
         if expected['variables']!=variables or not set(variables)<=set(catalog['fields']):raise ValueError('variable registry mismatch: '+expected['id'])
         for key in ('binding','section','role','variant','limits'):
             if expected[key]!=current[key]:raise ValueError('binding/role mismatch: '+expected['id'])
-        if render(expected['template'],data['values'])!=current['text']:raise ValueError('source differs from V1: '+expected['id'])
+        demonstration=expected.get('demonstrationText') if 'sharing' in json.loads((ROOT/'assets.json').read_text()) else None
+        if (demonstration if demonstration is not None else render(expected['template'],data['values']))!=current['text']:raise ValueError('source differs from V1: '+expected['id'])
     ids=[e['id'] for e in entries]
     if len(set(ids))!=len(ids):raise ValueError('duplicate slot id')
     return actual

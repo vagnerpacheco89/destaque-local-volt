@@ -135,6 +135,12 @@ def render_preview(root, brief, origin):
     dom.set('data-volt-mode', 'preview')
     dom.set('data-volt-preview-kind', MODE)
     select(dom, 'meta[name="robots"]').set('content', 'noindex,nofollow,max-image-preview:large')
+    # Personalized instances must not inherit the demo screenshot.
+    share=json.loads((root/'assets-manifest.json').read_text())['images']['hero']
+    image=share['variants'][-1]
+    for selector,value in [('meta[property="og:image"]',origin+image['src']),('meta[name="twitter:image"]',origin+image['src']),('meta[property="og:image:alt"]',brief['businessName']+' — imagem ilustrativa do modelo'),('meta[property="og:image:width"]',str(image['width'])),('meta[property="og:image:height"]',str(image['height'])),('meta[property="og:image:type"]','image/webp')]:
+        for meta in dom.cssselect(selector):meta.set('content',value)
+
     business = next((v for v in ld.get('@graph', []) if v.get('@type') == 'Electrician'), None)
     if business:
         business['telephone'] = '+' + brief['whatsapp']
@@ -177,6 +183,7 @@ def build_preview(root, brief, origin, authorization, work, builder):
     import shutil
     shutil.copytree(root / 'assets/generated', site / 'assets/generated')
     manifest = json.loads((root / 'assets-manifest.json').read_text())
+    manifest.pop('sharing',None)
     theme = load_module('volt_preview_theme', root / 'scripts/build-theme.py')
     css, contrasts = theme.compile_theme({'primary': brief['primaryColor'], 'secondary': None})
     (site / 'volt-theme.css').write_text(css)

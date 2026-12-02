@@ -139,7 +139,7 @@ def render_dom(rootdir,config):
     source=(rootdir/'index.html').read_text();dom=html.document_fromstring(source)
     heads=json.loads(re.search(r'const voltHeadingCopies = (\{.*?\n\});',(rootdir/'volt-final.js').read_text(),re.S).group(1))
     ldscript=dom.xpath('//script[@type="application/ld+json"]')[0];ld=json.loads(ldscript.text)
-    assets=json.loads((rootdir/'assets.json').read_text());values=text_values(config,demo)
+    assets=json.loads((rootdir/'assets.json').read_text());assets.pop('sharing',None);values=text_values(config,demo)
     for entry in catalog['entries']:
         binding=entry['binding'];text=render_entry(entry,values,config,cat.render)
         if binding['kind'] in ('text','attribute'):

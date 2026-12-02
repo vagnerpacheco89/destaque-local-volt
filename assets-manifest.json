@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatorVersion": 3,
+  "generatorVersion": 4,
   "pillow": "13.0.0",
   "concept": "cartoon",
   "images": {
@@ -504,6 +504,13 @@
         }
       ]
     }
+  },
+  "sharing": {
+    "source": "assets/volt-compartilhamento-hero.png",
+    "sourceSha256": "21cfd2dcd63b3a54368a9f52085cf96ecb9b320a51ef9f93d28f7fd375b39b09",
+    "width": 1900,
+    "height": 863,
+    "alt": "Hero do modelo VOLT: título, botões e ilustração do eletricista no visual preto e amarelo."
   },
   "favicon": {
     "version": "69903d8487f4",

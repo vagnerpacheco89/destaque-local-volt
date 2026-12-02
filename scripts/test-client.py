@@ -33,6 +33,14 @@ class ClientContract(unittest.TestCase):
   self.assertEqual(dom.get('data-volt-preview-kind'),MODE)
   self.assertIn('noindex',dom.cssselect('meta[name="robots"]')[0].get('content'))
   self.assertEqual(dom.cssselect('.nav-demo-label')[0].text_content(),base.cssselect('.nav-demo-label')[0].text_content())
+ def test_sharing_capture_is_demo_only_in_preview_and_client(self):
+  c=self.preview_brief();origin='https://preview-exemplo.example/'
+  text,_=render_preview(ROOT,c,origin);dom=html.document_fromstring(text)
+  for selector in ('meta[property="og:image"]','meta[name="twitter:image"]'):
+   value=dom.cssselect(selector)[0].get('content')
+   self.assertTrue(value.startswith(origin+'assets/generated/hero-'));self.assertNotIn('volt-compartilhamento',value)
+  _,_,_,assets=__import__('client.render',fromlist=['render_dom']).render_dom(ROOT,fixture())
+  self.assertNotIn('sharing',assets)
  def test_preview_cannot_smuggle_production_or_confirmations(self):
   for key,value in [('stage','production'),('confirmations',{}),('publication',{'indexable':True}),('policies',{})]:
    c=self.preview_brief();c[key]=value

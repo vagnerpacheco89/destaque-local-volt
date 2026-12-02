@@ -26,7 +26,7 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 WIDTHS = (480, 768, 1120, 1280)
 QUALITY = 88
-GENERATOR_VERSION = 3
+GENERATOR_VERSION = 4
 TRANSPARENT = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='
 POSITIONS = {'center center', 'center 10%', '65% 10%', 'right center', 'center top'}
 CLASSES = ('square', 'wide', 'wide', 'portrait', 'wide', 'wide', 'square', 'wide', 'wide', 'wide')
@@ -182,7 +182,7 @@ def build(check=False):
     if PIL.__version__ != '13.0.0':
         raise ValueError('install the pinned Pillow version from scripts/requirements-assets.txt')
     config = json.loads((ROOT / 'assets.json').read_text())
-    if set(config) != {'schemaVersion','activeConcept','concepts','favicon','siteUrl','characterSheet'} or config['schemaVersion'] != 3:
+    if set(config)-{'sharing'} != {'schemaVersion','activeConcept','concepts','favicon','siteUrl','characterSheet'} or config['schemaVersion'] != 3:
         raise ValueError('unsupported assets.json schema/keys; expected schemaVersion 3')
     origin = config['siteUrl']
     u = urlparse(origin)
@@ -238,12 +238,29 @@ def build(check=False):
         cls = CLASSES[n-1] if n <= len(CLASSES) else 'wide'
         figures.append(f'          <figure class="portfolio-card portfolio-card--{cls}">{tag}</figure>')
     text = replace_once(r'<div class="portfolio-grid">.*?\n        </div>', '<div class="portfolio-grid">\n'+'\n'.join(figures)+'\n        </div>', text,'gallery')
-    # Synchronize share images, their descriptive alt, and the Electrician JSON-LD image.
+    # An approved sharing capture is independent of the hero illustration.
     hero_url = origin + hero[-1]['src']
+    sharing=config.get('sharing')
+    share_url,share_alt=hero_url,slots['hero']['alt']
+    share_width,share_height=hero[-1]['width'],hero[-1]['height']
+    share_type='image/webp'
+    if sharing is not None:
+        if not isinstance(sharing,dict) or set(sharing)!={'source','alt'} or not isinstance(sharing['alt'],str) or not sharing['alt'].strip():
+            raise ValueError('sharing: source and descriptive alt required')
+        share_path=local_file(sharing['source'])
+        with Image.open(share_path) as capture:
+            if capture.format!='PNG' or capture.width<1000 or capture.height<400:
+                raise ValueError('sharing: approved PNG capture >=1000x400 required')
+            share_width,share_height=capture.size
+            capture.verify()
+        share_url,share_alt,share_type=origin+sharing['source'],sharing['alt'],'image/png'
+        manifest['sharing']={'source':sharing['source'],'sourceSha256':digest(share_path.read_bytes()),'width':share_width,'height':share_height,'alt':share_alt}
+    for name,value in [('og:image:width',str(share_width)),('og:image:height',str(share_height)),('og:image:type',share_type)]:
+        text=re.sub(rf'(<meta property="{name}" content=")[^"]*("\s*/>)',lambda m:m[1]+value+m[2],text)
     for name in ('og:image','twitter:image'):
         attr = 'property' if name.startswith('og:') else 'name'
-        text = replace_once(rf'<meta {attr}="{name}" content="[^"]*"\s*/>',f'<meta {attr}="{name}" content="{html.escape(hero_url,quote=True)}" />',text,name)
-    text = replace_once(r'<meta property="og:image:alt" content="[^"]*"\s*/>', f'<meta property="og:image:alt" content="{html.escape(slots["hero"]["alt"],quote=True)}" />',text,'og alt')
+        text = replace_once(rf'<meta {attr}="{name}" content="[^"]*"\s*/>',f'<meta {attr}="{name}" content="{html.escape(share_url,quote=True)}" />',text,name)
+    text = replace_once(r'<meta property="og:image:alt" content="[^"]*"\s*/>', f'<meta property="og:image:alt" content="{html.escape(share_alt,quote=True)}" />',text,'og alt')
     text = replace_once(r'"image":\s*"[^"]*"', '"image": '+json.dumps(hero_url), text,'JSON-LD image')
     icon_links = '\n'.join([
         f'  <link rel="icon" href="favicon.ico?v={icon_version}" sizes="16x16 32x32 48x48" />',

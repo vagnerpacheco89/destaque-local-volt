@@ -32,4 +32,4 @@ A configuração completa de cliente/produção usa schema 2: os quatro benefíc
 
 ## Imagem de compartilhamento
 
-O cartão do link do modelo usa `assets/volt-compartilhamento-hero.png`, captura da hero completa aprovada pelo Founder. Open Graph e Twitter apontam para a mesma imagem, com título do VOLT e descrição do modelo. Esta configuração não altera o conteúdo demonstrativo da página. Ao substituir a imagem, usar novo nome de arquivo e atualizar os metadados; conferir o cartão no WhatsApp, cuja cópia em cache pode manter a imagem anterior.
+O cartão do link do modelo usa `assets/volt-compartilhamento-hero.png`, captura da hero completa aprovada pelo Founder. O override é configurado em `assets.json` → `sharing` e conferido por `scripts/build-assets.py --check`. Instâncias de clientes removem o override demonstrativo e usam sua imagem própria. Open Graph e Twitter apontam para a mesma imagem, com título do VOLT e descrição do modelo. Esta configuração não altera o conteúdo demonstrativo da página. Ao substituir a imagem, usar novo nome de arquivo e atualizar os metadados; conferir o cartão no WhatsApp, cuja cópia em cache pode manter a imagem anterior.

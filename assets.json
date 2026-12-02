@@ -85,5 +85,9 @@
     "background": "#050606"
   },
   "siteUrl": "https://volt.destaquelocal.com.br/",
-  "characterSheet": "assets/concepts/cartoon/character-sheet.png"
+  "characterSheet": "assets/concepts/cartoon/character-sheet.png",
+  "sharing": {
+    "source": "assets/volt-compartilhamento-hero.png",
+    "alt": "Hero do modelo VOLT: título, botões e ilustração do eletricista no visual preto e amarelo."
+  }
 }

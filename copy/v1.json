@@ -733,7 +733,8 @@
         "identity.business_name"
       ],
       "confirmationDomains": [],
-      "requiresInstanceAdaptation": false
+      "requiresInstanceAdaptation": false,
+      "demonstrationText": "VOLT — Destaque Local"
     },
     {
       "id": "metadata.accessibility-or-metadata.004",
@@ -753,7 +754,8 @@
         "identity.business_name"
       ],
       "confirmationDomains": [],
-      "requiresInstanceAdaptation": false
+      "requiresInstanceAdaptation": false,
+      "demonstrationText": "VOLT — Modelo de site para eletricistas"
     },
     {
       "id": "metadata.accessibility-or-metadata.005",
@@ -774,7 +776,8 @@
         "coverage.city_3_scope"
       ],
       "confirmationDomains": [],
-      "requiresInstanceAdaptation": false
+      "requiresInstanceAdaptation": false,
+      "demonstrationText": "Modelo de site com visual forte, escuro e marcante. Personalizável com nome, serviços, WhatsApp e cores da sua marca."
     },
     {
       "id": "metadata.accessibility-or-metadata.006",
@@ -800,7 +803,7 @@
       "binding": {
         "file": "index.html",
         "kind": "attribute",
-        "path": "/html[1]/head[1]/meta[14]",
+        "path": "/html[1]/head[1]/meta[17]",
         "key": "content"
       },
       "section": "metadata",
@@ -813,14 +816,15 @@
         "identity.business_name"
       ],
       "confirmationDomains": [],
-      "requiresInstanceAdaptation": false
+      "requiresInstanceAdaptation": false,
+      "demonstrationText": "VOLT — Modelo de site para eletricistas"
     },
     {
       "id": "metadata.accessibility-or-metadata.008",
       "binding": {
         "file": "index.html",
         "kind": "attribute",
-        "path": "/html[1]/head[1]/meta[15]",
+        "path": "/html[1]/head[1]/meta[18]",
         "key": "content"
       },
       "section": "metadata",
@@ -832,7 +836,8 @@
         "coverage.base_city"
       ],
       "confirmationDomains": [],
-      "requiresInstanceAdaptation": false
+      "requiresInstanceAdaptation": false,
+      "demonstrationText": "Modelo de site com visual forte, escuro e marcante para apresentar seus serviços e receber contatos pelo WhatsApp."
     },
     {
       "id": "metadata.content.002",
